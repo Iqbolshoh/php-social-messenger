@@ -56,20 +56,6 @@ $message_count = count($private_messages);
     <script src="https://maxcdn.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
 </head>
 
-<style>
-    .no-message {
-        text-align: center;
-        margin-top: 20px;
-        padding: 55px 15px;
-        background-color: #82ccdd;
-        color: #212529;
-        border: 1px solid #82ccdd;
-        border-radius: 11px;
-        font-size: 16px;
-        font-weight: bold;
-    }
-</style>
-
 <body>
     <div class="container-fluid h-100">
         <div class="row justify-content-center h-100">
@@ -179,11 +165,6 @@ $message_count = count($private_messages);
 
                             <?php endforeach ?>
 
-                        <?php else : ?>
-                            <div class="no-message">
-                                <i class="fas fa-comment-dots"></i>
-                                The message is empty...
-                            </div>
                         <?php endif ?>
 
                     </div>
@@ -193,13 +174,13 @@ $message_count = count($private_messages);
                             <div class="input-group-append">
                                 <span class="input-group-text attach_btn"><i class="fas fa-paperclip"></i></span>
                             </div>
-                            <textarea name="" class="form-control type_msg"
-                                placeholder="Type your message..."></textarea>
+                            <textarea class="form-control type_msg" placeholder="Type your message..."></textarea>
                             <div class="input-group-append">
                                 <span class="input-group-text send_btn"><i class="fas fa-location-arrow"></i></span>
                             </div>
                         </div>
                     </div>
+
                 </div>
 
             </div>
@@ -216,6 +197,7 @@ $message_count = count($private_messages);
     </script>
     <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11.7.0/dist/sweetalert2.all.min.js"></script>
+
     <script>
         let isOpen = null;
 
@@ -231,6 +213,23 @@ $message_count = count($private_messages);
             } else {
                 actionMenu.style.display = 'none';
                 isOpen = null;
+            }
+        });
+
+        document.querySelector('.msg_card_body').addEventListener('click', function(event) {
+            if (event.target.closest('.action_menu_btn')) {
+                event.stopPropagation();
+                const actionMenu = event.target.closest('.message-container').querySelector('.action_menu');
+                if (isOpen && isOpen !== actionMenu) {
+                    isOpen.style.display = 'none';
+                }
+                if (actionMenu.style.display === 'none' || actionMenu.style.display === '') {
+                    actionMenu.style.display = 'block';
+                    isOpen = actionMenu;
+                } else {
+                    actionMenu.style.display = 'none';
+                    isOpen = null;
+                }
             }
         });
 
@@ -282,6 +281,150 @@ $message_count = count($private_messages);
             });
         });
 
+        document.querySelector('.send_btn').addEventListener('click', function(event) {
+            event.preventDefault();
+            const messageInput = document.querySelector('.type_msg');
+            const message = messageInput.value.trim();
+            if (!message) {
+                Swal.fire('Error!', 'Please enter a message.', 'error');
+                return;
+            }
+            const receiver_id = <?= $receiver_id ?>;
+            $.ajax({
+                url: 'send_message.php',
+                method: 'POST',
+                data: {
+                    content: message,
+                    receiver_id: receiver_id
+                },
+                success: function(response) {
+                    if (response.status === 'success') {
+                        let messageContainer = `
+                        <div class="d-flex justify-content-end mb-4 message-container" style="margin-left:15px" data-message-id="${response.data.id}">
+                            <div style="display: flex; justify-content: center; align-items:center">
+                                <div class="relative-container" id="sender">
+                                    <span class="action_menu_btn" style="cursor: pointer; padding: 5px">
+                                        <i class="fas fa-ellipsis-v" style="color: #78e08f;"></i>
+                                    </span>
+                                    <div class="action_menu" style="display: none;">
+                                        <ul>
+                                            <li class="edit-option"><i class="fas fa-edit"></i> Edit</li>
+                                            <li class="delete-option"><i class="fas fa-trash-alt"></i> Delete</li>
+                                        </ul>
+                                    </div>
+                                </div>
+                                <div class="msg_cotainer_send">
+                                    <div style="white-space: pre-wrap; min-width: 80px; display: flex; justify-content: start">${response.data.content}</div>
+                                    <span class="msg_time_send">${response.data.created_at}</span>
+                                </div>
+                            </div>
+                            <div class="img_cont_msg">
+                                <img src="./src/images/profile-picture/<?= $sender_user['profile_picture'] ?>" class="rounded-circle user_img_msg">
+                            </div>
+                        </div>
+                    `;
+                        const messagesDiv = document.querySelector(".msg_card_body");
+                        messagesDiv.innerHTML += messageContainer;
+                        messagesDiv.scrollTop = messagesDiv.scrollHeight;
+                        messageInput.value = '';
+                    } else {
+                        Swal.fire('Error!', response.message, 'error');
+                    }
+                },
+                error: function() {
+                    Swal.fire('Error!', 'Something went wrong.', 'error');
+                }
+            });
+        });
+
+        $(document).on('click', '.delete-option', function() {
+            const messageId = $(this).closest('.message-container').data('message-id');
+            Swal.fire({
+                title: 'Are you sure?',
+                text: "This message will be deleted!",
+                icon: 'warning',
+                showCancelButton: true,
+                confirmButtonColor: '#d33',
+                cancelButtonColor: '#3085d6',
+                confirmButtonText: 'Yes, delete it!'
+            }).then((result) => {
+                if (result.isConfirmed) {
+                    $.ajax({
+                        url: 'delete_message.php',
+                        method: 'POST',
+                        data: {
+                            message_id: messageId
+                        },
+                        success: function(response) {
+                            if (response.status === 'success') {
+                                Swal.fire('Deleted!', 'Your message has been deleted.', 'success');
+                                $(`.message-container[data-message-id="${messageId}"]`).remove();
+                            } else {
+                                Swal.fire('Error!', response.message, 'error');
+                            }
+                        },
+                        error: function() {
+                            Swal.fire('Error!', 'Something went wrong.', 'error');
+                        }
+                    });
+                }
+            });
+        });
+
+        $(document).on('click', '.edit-option', function() {
+            const messageContainer = event.target.closest('.message-container');
+            const messageId = messageContainer.getAttribute('data-message-id');
+            const messageElement = messageContainer.querySelector('.msg_cotainer_send div');
+            const messageText = messageElement.textContent.trim();
+
+            Swal.fire({
+                title: 'Edit your message',
+                input: 'textarea',
+                inputValue: messageText,
+                inputPlaceholder: 'Write your message here...',
+                showCancelButton: true,
+                confirmButtonText: 'Save changes',
+                cancelButtonText: 'Cancel',
+                inputAttributes: {
+                    'aria-label': 'Type your message'
+                },
+                inputValidator: (value) => {
+                    if (!value) {
+                        return 'You need to write something!';
+                    }
+                },
+                customClass: {
+                    input: 'swal2-textarea'
+                }
+            }).then((result) => {
+                if (result.isConfirmed) {
+                    const newMessage = result.value;
+
+                    $.ajax({
+                        url: 'edit_message.php',
+                        method: 'POST',
+                        data: {
+                            message_id: messageId,
+                            new_message: newMessage
+                        },
+                        success: function(response) {
+                            if (response.status === 'success') {
+                                messageElement.textContent = newMessage;
+                                Swal.fire('Updated!', response.message, 'success');
+                            } else {
+                                Swal.fire('Error!', response.message, 'error');
+                            }
+                        },
+                        error: function() {
+                            Swal.fire('Error!', 'Something went wrong.', 'error');
+                        }
+                    });
+                }
+            });
+        });
+    </script>
+
+    <script>
         document.querySelectorAll('.delete-option').forEach((deleteButton) => {
             deleteButton.addEventListener('click', function(event) {
                 Swal.fire({
@@ -303,58 +446,12 @@ $message_count = count($private_messages);
                                 message_id: messageId
                             },
                             success: function(response) {
-                                messageContainer.remove();
-                                Swal.fire('Deleted!', 'Your message has been deleted.', 'success');
-                            },
-                            error: function() {
-                                Swal.fire('Error!', 'Something went wrong.', 'error');
-                            }
-                        });
-                    }
-                });
-            });
-        });
-
-        document.querySelectorAll('.edit-option').forEach((editButton) => {
-            editButton.addEventListener('click', function(event) {
-                const messageContainer = event.target.closest('.message-container');
-                const messageId = messageContainer.getAttribute('data-message-id');
-                const messageElement = messageContainer.querySelector('.msg_cotainer_send div');
-                const messageText = messageElement.textContent.trim();
-
-                Swal.fire({
-                    title: 'Edit your message',
-                    input: 'textarea',
-                    inputValue: messageText,
-                    inputPlaceholder: 'Write your message here...',
-                    showCancelButton: true,
-                    confirmButtonText: 'Save changes',
-                    cancelButtonText: 'Cancel',
-                    inputAttributes: {
-                        'aria-label': 'Type your message'
-                    },
-                    inputValidator: (value) => {
-                        if (!value) {
-                            return 'You need to write something!';
-                        }
-                    },
-                    customClass: {
-                        input: 'swal2-textarea'
-                    }
-                }).then((result) => {
-                    if (result.isConfirmed) {
-                        const newMessage = result.value;
-                        console.log(messageId, newMessage)
-                        $.ajax({
-                            url: 'edit_message.php',
-                            method: 'POST',
-                            data: {
-                                message_id: messageId,
-                                new_message: newMessage
-                            },
-                            success: function(response) {
-                                messageElement.textContent = newMessage;
-                                Swal.fire('Updated!', 'Your message has been updated.', 'success');
+                                if (response.status === 'success') {
+                                    messageContainer.remove();
+                                    Swal.fire('Deleted!', response.message, 'success');
+                                } else {
+                                    Swal.fire('Error!', response.message, 'error');
+                                }
                             },
                             error: function() {
                                 Swal.fire('Error!', 'Something went wrong.', 'error');
@@ -380,16 +477,24 @@ $message_count = count($private_messages);
                         method: 'POST',
                         data: {
                             clear: true,
-                            receiver_id: <?= $receiver_id ?>
+                            receiver_id: <?= json_encode($receiver_id) ?>
                         },
                         success: function(response) {
-                            Swal.fire(
-                                'Cleared!',
-                                'Your data has been cleared.',
-                                'success'
-                            ).then(() => {
-                                window.location.reload();
-                            });
+                            if (response.status === 'success') {
+                                Swal.fire(
+                                    'Cleared!',
+                                    response.message,
+                                    'success'
+                                ).then(() => {
+                                    window.location.reload();
+                                });
+                            } else {
+                                Swal.fire(
+                                    'Error!',
+                                    response.message,
+                                    'error'
+                                );
+                            }
                         },
                         error: function() {
                             Swal.fire(
