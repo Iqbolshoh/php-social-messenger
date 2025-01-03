@@ -11,15 +11,22 @@ include './config.php';
 $query = new Database();
 
 $sender_id = $_SESSION['user_id'];
-$receiver_id = isset($_GET['id']) ? intval($_GET['id']) : null;
+$receiver_id = isset($_POST['id']) ? intval($_POST['id']) : null;
 
-$messages = $query->select(
-    'messages',
-    '*',
-    "((sender_id = ? AND receiver_id = ?) OR (sender_id = ? AND receiver_id = ?)) ORDER BY created_at",
-    [$sender_id, $receiver_id, $receiver_id, $sender_id],
-    "iiii"
-);
+$response = [
+    'status' => '',
+    'message' => ''
+];
+
+if ($receiver_id) {
+    $response = $query->select(
+        'messages',
+        '*',
+        "((sender_id = ? AND receiver_id = ?) OR (sender_id = ? AND receiver_id = ?)) ORDER BY created_at",
+        [$sender_id, $receiver_id, $receiver_id, $sender_id],
+        "iiii"
+    );
+}
 
 header('Content-Type: application/json');
-echo json_encode($messages);
+echo json_encode($response);
