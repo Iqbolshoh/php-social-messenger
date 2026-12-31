@@ -105,7 +105,7 @@ cd php-social-messenger
 
 ### 2️⃣ Create the database
 
-`database.sql` creates a database named `social_messenger_db` (it **drops it first** if it already exists) with the `users`, `messages` and `block_users` tables and the demo data:
+`database.sql` creates a database named `social_messenger_db` (only if it does not exist yet — an existing database is never dropped) with the `users`, `messages` and `block_users` tables and the demo data:
 
 ```bash
 mysql -u root -p < database.sql
