@@ -49,8 +49,13 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && $user) {
 
     $full_name = trim($_POST['full_name'] ?? '');
     $password = $_POST['password'] ?? '';
-    if ($full_name === '') {
-        $response = ['status' => 'error', 'message' => 'Full name is required.', 'data' => []];
+    if ($full_name === '' || mb_strlen($full_name) > 30) {
+        $response = ['status' => 'error', 'message' => 'Full name is required (at most 30 characters).', 'data' => []];
+        echo json_encode($response);
+        exit;
+    }
+    if ($password !== '' && strlen($password) < 6) {
+        $response = ['status' => 'error', 'message' => 'Password must be at least 6 characters.', 'data' => []];
         echo json_encode($response);
         exit;
     }

@@ -55,7 +55,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             }
         } else {
             $response['status'] = 'error';
-            $response['message'] = 'No user found with that username';
+            $response['message'] = 'Incorrect username or password';
         }
     } else {
         $response['status'] = 'error';

@@ -24,9 +24,28 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
         }
     }
 
-    $full_name = $query->validate($_POST['full_name']);
-    $email = $query->validate($_POST['email']);
-    $username = strtolower($query->validate($_POST['username']));
+    // Stored as plain text: every page escapes on output, so HTML-encoding here would double-encode names.
+    $full_name = trim($_POST['full_name']);
+    $email = strtolower(trim($_POST['email']));
+    $username = strtolower(trim($_POST['username']));
+
+    $error = '';
+    if (mb_strlen($full_name) > 30) {
+        $error = 'Full name must be at most 30 characters.';
+    } elseif (!filter_var($email, FILTER_VALIDATE_EMAIL) || strlen($email) > 150) {
+        $error = 'Please enter a valid email address.';
+    } elseif (!preg_match('/^[a-z0-9_]{3,30}$/', $username)) {
+        $error = 'Username must be 3-30 characters: letters, numbers and underscores.';
+    } elseif (strlen($_POST['password']) < 6) {
+        $error = 'Password must be at least 6 characters.';
+    }
+    if ($error !== '') {
+        $response['status'] = 'error';
+        $response['message'] = $error;
+        echo json_encode($response);
+        exit;
+    }
+
     $password = $query->hashPassword($_POST['password']);
 
     $data = [
