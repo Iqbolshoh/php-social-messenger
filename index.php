@@ -56,7 +56,7 @@ if (!isset($_SESSION['loggedin']) || $_SESSION['loggedin'] !== true) {
                         <div class="form-group mb-3">
                             <label for="password" class="form-label">New Password:</label>
                             <div class="input-group">
-                                <input type="password" id="password" name="password" class="form-control" maxlength="255" placeholder="Enter new password">
+                                <input type="password" id="password" name="password" class="form-control" minlength="6" maxlength="255" placeholder="Enter new password">
                                 <div class="input-group-append">
                                     <button type="button" class="btn btn-link toggle-password-btn" tabindex="-1" onclick="togglePassword('password', this)" style="padding:0 12px;">
                                         <i class="fas fa-eye"></i>

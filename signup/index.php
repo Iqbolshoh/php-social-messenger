@@ -34,21 +34,21 @@ if (isset($_SESSION['loggedin']) && $_SESSION['loggedin'] === true) {
             </div>
             <div class="form-group">
                 <label for="username">Username</label>
-                <input type="text" id="username" name="username" required maxlength="30">
+                <input type="text" id="username" name="username" required minlength="3" maxlength="30" pattern="[A-Za-z0-9_]{3,30}" title="3-30 letters, numbers or underscores">
                 <p id="username-message"></p>
                 <small id="username-error" style="color: red;"></small>
             </div>
             <div class="form-group">
                 <label for="password">Password</label>
                 <div class="password-container">
-                    <input type="password" id="password" name="password" required maxlength="255">
+                    <input type="password" id="password" name="password" required minlength="6" maxlength="255">
                     <button type="button" id="toggle-password" class="password-toggle"><i class="fas fa-eye"></i></button>
                 </div>
             </div>
             <div class="form-group">
                 <label for="confirm_password">Confirm Password</label>
                 <div class="password-container">
-                    <input type="password" id="confirm_password" name="confirm_password" required maxlength="255">
+                    <input type="password" id="confirm_password" name="confirm_password" required minlength="6" maxlength="255">
                     <button type="button" id="toggle-confirm-password" class="password-toggle"><i class="fas fa-eye"></i></button>
                 </div>
                 <small id="confirm-password-error" style="color: #e43c5a; font-weight:600"></small>

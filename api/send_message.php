@@ -35,6 +35,14 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['content']) && !empty(
     $receiver_id = (int) $_POST['receiver_id'];
     $message_text = trim($_POST['content']);
 
+    $receiver = $query->select('users', 'id', 'id = ?', [$receiver_id], 'i');
+    if (empty($receiver)) {
+        $response['status'] = 'error';
+        $response['message'] = 'Receiver not found.';
+        echo json_encode($response);
+        exit;
+    }
+
     $blocked = $query->select('block_users', 'id', 'blocked_by = ? AND blocked_user = ?', [$receiver_id, $sender_id], 'ii');
     if ($message_text === '' || $receiver_id === (int) $sender_id || !empty($blocked)) {
         $response['status'] = 'error';

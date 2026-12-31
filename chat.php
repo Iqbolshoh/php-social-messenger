@@ -439,7 +439,7 @@ $receiver_blocked = $query->select('block_users', '*', 'blocked_by = ? AND block
             event.preventDefault();
 
             const receiverId = <?= $receiver_id ?>;
-            const block_by = "<?= htmlspecialchars($receiver_user['full_name'], ENT_QUOTES) ?>";
+            const block_by = <?= json_encode($receiver_user['full_name'], JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT) ?>;
 
             async function userBlocked() {
                 const response = await fetch('./api/check_user_status.php?receiver_id=' + receiverId);
