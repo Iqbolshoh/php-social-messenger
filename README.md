@@ -16,15 +16,15 @@
 - [Features](#-features)
 - [Screenshots](#-screenshots)
 - [How to Use](#-how-to-use)
-- [Getting Started](#️-getting-started)
+- [Getting Started](#-getting-started)
 - [API](#-api)
 - [Project Structure](#-project-structure)
-- [Technologies Used](#-technologies-used)
+- [Tech Stack](#-tech-stack)
 - [Contributing](#-contributing)
 - [License](#-license)
 - [Connect with Me](#-connect-with-me)
 
-## 🚀 Features
+## ✨ Features
 
 - 🔐 **Sign up & log in** — live "already taken" checks for email and username, password show/hide toggle, passwords stored with `password_hash()` (bcrypt).
 - 👥 **Contact list** — every other user, sorted by the latest conversation, with an **unread-message badge** per contact; refreshes every second.
@@ -38,11 +38,13 @@
 - 🛡️ **Safe by default** — prepared statements everywhere, escaped output in the UI, users can only delete messages from their own conversations.
 - 📱 **Responsive** — the same layout works on phones and desktops.
 
-## 👀 Screenshots
+## 📸 Screenshots
 
 | Login | Sign up |
 | :---: | :---: |
 | ![Login](./screenshots/login.jpg) | ![Sign up](./screenshots/signup.jpg) |
+| **Wrong password** | **Username already taken** |
+| ![Login error](./screenshots/login-error.jpg) | ![Username taken](./screenshots/signup-taken.jpg) |
 | **Contacts with unread badge** | **Live search** |
 | ![Contacts](./screenshots/contacts.jpg) | ![Live search](./screenshots/search.jpg) |
 | **Conversation** | **Message menu (copy / edit / delete)** |
@@ -61,6 +63,8 @@
 | <img src="./screenshots/mobile-login.jpg" alt="Mobile login" width="180"> | <img src="./screenshots/mobile-signup.jpg" alt="Mobile sign up" width="180"> | <img src="./screenshots/mobile-contacts.jpg" alt="Mobile contacts" width="180"> | <img src="./screenshots/mobile-chat.jpg" alt="Mobile conversation" width="180"> |
 | **Message menu** | **Contact profile** | **Edit profile** | **Blocked** |
 | <img src="./screenshots/mobile-message-menu.jpg" alt="Mobile message menu" width="180"> | <img src="./screenshots/mobile-view-profile.jpg" alt="Mobile contact profile" width="180"> | <img src="./screenshots/mobile-profile.jpg" alt="Mobile edit profile" width="180"> | <img src="./screenshots/mobile-blocked.jpg" alt="Mobile blocked" width="180"> |
+| **Wrong password** | **Username taken** | **Live search** | **API docs** |
+| <img src="./screenshots/mobile-login-error.jpg" alt="Mobile login error" width="180"> | <img src="./screenshots/mobile-signup-taken.jpg" alt="Mobile username taken" width="180"> | <img src="./screenshots/mobile-search.jpg" alt="Mobile live search" width="180"> | <img src="./screenshots/mobile-api-docs.jpg" alt="Mobile API docs" width="180"> |
 
 ## 🧭 How to Use
 
@@ -83,7 +87,7 @@
 
 > Change or remove these accounts before putting the app online.
 
-## 🛠️ Getting Started
+## 🚀 Getting Started
 
 ### Requirements
 
@@ -151,7 +155,7 @@ All endpoints live in `api/`, answer with JSON (`status`, `message`, `data`) and
 | `check_user_status.php` | GET | Has `receiver_id` blocked you? |
 | `fetch_profile.php` | GET / POST | Read or update your profile (name, avatar, password) |
 
-## 📂 Project Structure
+## 🗂 Project Structure
 
 ```
 php-social-messenger/
@@ -175,7 +179,7 @@ php-social-messenger/
 └── LICENSE
 ```
 
-## 🖥 Technologies Used
+## 🛠 Tech Stack
 
 ![PHP](https://img.shields.io/badge/PHP-777BB4?style=for-the-badge&logo=php&logoColor=white)
 ![MySQL](https://img.shields.io/badge/MySQL-4479A1?style=for-the-badge&logo=mysql&logoColor=white)
@@ -203,7 +207,7 @@ Contributions are welcome! Some ideas:
 3. Commit your changes: `git commit -m "Add my idea"`.
 4. Push the branch and open a pull request.
 
-## 📜 License
+## 📄 License
 
 This project is open-source and available under the [MIT License](./LICENSE).
 
