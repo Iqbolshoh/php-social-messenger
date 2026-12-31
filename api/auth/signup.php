@@ -15,9 +15,18 @@ $response = [
 ];
 
 if ($_SERVER["REQUEST_METHOD"] == "POST") {
+    foreach (['full_name', 'email', 'username', 'password'] as $field) {
+        if (!isset($_POST[$field]) || trim($_POST[$field]) === '') {
+            $response['status'] = 'error';
+            $response['message'] = 'Please fill in all fields.';
+            echo json_encode($response);
+            exit;
+        }
+    }
+
     $full_name = $query->validate($_POST['full_name']);
     $email = $query->validate($_POST['email']);
-    $username = $query->validate($_POST['username']);
+    $username = strtolower($query->validate($_POST['username']));
     $password = $query->hashPassword($_POST['password']);
 
     $data = [
@@ -30,8 +39,10 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
 
     $result = $query->insert('users', $data);
 
-    if (!empty($result)) {
-        $user_id = $query->select('users', 'id', 'username = ?', [$username], 's')[0]['id'];
+    // insert() returns the new id, or an error string (e.g. a duplicate email/username)
+    if (is_int($result) && $result > 0) {
+        $user_id = $result;
+        session_regenerate_id(true);
 
         $_SESSION['loggedin'] = true;
         $_SESSION['user_id'] = $user_id;

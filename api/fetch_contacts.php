@@ -53,7 +53,7 @@ $sql = 'SELECT
 $allUsers = $query->executeQuery(
     $sql,
     [$sender_id, $sender_id, $sender_id, $searchTermLike, $searchTermLike],
-    'iiiis'
+    'iiiss'
 )->get_result();
 
 if ($allUsers && $allUsers->num_rows > 0) {

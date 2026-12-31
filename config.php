@@ -1,8 +1,9 @@
 <?php
-define("DB_SERVER", "localhost");
-define("DB_USERNAME", "root");
-define("DB_PASSWORD", "");
-define("DB_NAME", "social_messenger_db");
+// Edit these values, or set the DB_* environment variables.
+define("DB_SERVER", getenv("DB_SERVER") ?: "localhost");
+define("DB_USERNAME", getenv("DB_USERNAME") ?: "root");
+define("DB_PASSWORD", getenv("DB_PASSWORD") !== false ? getenv("DB_PASSWORD") : "");
+define("DB_NAME", getenv("DB_NAME") ?: "social_messenger_db");
 
 class Database
 {
@@ -10,6 +11,8 @@ class Database
 
     public function __construct()
     {
+        // PHP 8.1+ throws on SQL errors by default; this class reports them as return values instead.
+        mysqli_report(MYSQLI_REPORT_OFF);
         $this->conn = new mysqli(DB_SERVER, DB_USERNAME, DB_PASSWORD, DB_NAME);
 
         if ($this->conn->connect_error) {
@@ -105,6 +108,21 @@ class Database
 
     public function hashPassword($password)
     {
-        return hash_hmac('sha256', $password, 'iqbolshoh');
+        return password_hash($password, PASSWORD_DEFAULT);
+    }
+
+    // Accepts bcrypt hashes and the legacy HMAC-SHA256 hashes of older installs.
+    public function verifyPassword($password, $hash)
+    {
+        if (!empty(password_get_info($hash)['algo'])) {
+            return password_verify($password, $hash);
+        }
+
+        return hash_equals($hash, hash_hmac('sha256', $password, 'iqbolshoh'));
+    }
+
+    public function needsRehash($hash)
+    {
+        return password_needs_rehash($hash, PASSWORD_DEFAULT);
     }
 }

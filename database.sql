@@ -50,49 +50,49 @@ VALUES
         'Iqbolshoh Ilhomjonov',
         'iilhomjonov777@gmail.com',
         'iqbolshoh',
-        '52be5ff91284c65bac56f280df55f797a5c505f7ef66317ff358e34791507027',
+        '$2y$12$p0BaFOXgh0.uAOEfnY5Qr.X5iwp31x443q/UUO0AFdrx7LuwFKcBS',
         'c7380cd60cacb65ec9a12b56c70999d3.jpg'
     ),
     (
         'client User',
         'client@iqbolshoh.uz',
         'client',
-        '52be5ff91284c65bac56f280df55f797a5c505f7ef66317ff358e34791507027',
+        '$2y$12$p0BaFOXgh0.uAOEfnY5Qr.X5iwp31x443q/UUO0AFdrx7LuwFKcBS',
         '588223e26ce06bd4c1e7970f1dca11f6.jpg'
     ),
     (
         'User Three',
         'user3@iqbolshoh.uz',
         'user_3',
-        '52be5ff91284c65bac56f280df55f797a5c505f7ef66317ff358e34791507027',
+        '$2y$12$p0BaFOXgh0.uAOEfnY5Qr.X5iwp31x443q/UUO0AFdrx7LuwFKcBS',
         'default.png'
     ),
     (
         'User Four',
         'user4@iqbolshoh.uz',
         'user_4',
-        '52be5ff91284c65bac56f280df55f797a5c505f7ef66317ff358e34791507027',
+        '$2y$12$p0BaFOXgh0.uAOEfnY5Qr.X5iwp31x443q/UUO0AFdrx7LuwFKcBS',
         'default.png'
     ),
     (
         'User Five',
         'user5@iqbolshoh.uz',
         'user_5',
-        '52be5ff91284c65bac56f280df55f797a5c505f7ef66317ff358e34791507027',
+        '$2y$12$p0BaFOXgh0.uAOEfnY5Qr.X5iwp31x443q/UUO0AFdrx7LuwFKcBS',
         'default.png'
     ),
     (
         'User Six',
         'user6@iqbolshoh.uz',
         'user_6',
-        '52be5ff91284c65bac56f280df55f797a5c505f7ef66317ff358e34791507027',
+        '$2y$12$p0BaFOXgh0.uAOEfnY5Qr.X5iwp31x443q/UUO0AFdrx7LuwFKcBS',
         'default.png'
     ),
     (
         'User Seven',
         'user7@iqbolshoh.uz',
         'user_7',
-        '52be5ff91284c65bac56f280df55f797a5c505f7ef66317ff358e34791507027',
+        '$2y$12$p0BaFOXgh0.uAOEfnY5Qr.X5iwp31x443q/UUO0AFdrx7LuwFKcBS',
         'default.png'
     );
 
@@ -156,5 +156,5 @@ VALUES
     (1, 2, "Yes, Laravel is a very strong framework. It will be an ideal choice for you!", "read"),
     (2, 1, "I really appreciate your help. I might have more questions later.", "read"),
     (1, 2, "Of course, I’m always ready to help. I look forward to you continuing to use my services.", "read"),
-    (1, 2, "If you have any more questions or need assistance, feel free to contact me anytime. I'm always ready to help. You can reach me through the following channels:\n\nWebsite: iqbolshoh.uz\nEmail: iilhomjonov777@gmail.com\nGitHub: github.com/iqbolshoh\nTelegram: t.me/+998776030033\nWhatsApp: wa.me/998776030033\nInstagram: instagram.com/iqbolshoh.dev\nYouTube: youtube.com/@Iqbolshoh_dev", "read");
+    (1, 2, "If you have any more questions or need assistance, feel free to contact me anytime. I'm always ready to help. You can reach me through the following channels:\n\nWebsite: iqbolshoh.uz\nEmail: iilhomjonov777@gmail.com\nGitHub: github.com/iqbolshoh\nTelegram: t.me/+998997799333\nWhatsApp: wa.me/998997799333\nInstagram: instagram.com/iqbolshoh.dev\nYouTube: youtube.com/@iqbolshoh_dev", "read");
 

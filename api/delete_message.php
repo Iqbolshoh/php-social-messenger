@@ -33,11 +33,11 @@ if (isset($_POST['message_id'])) {
 
     $message_id = (int) $_POST['message_id'];
 
-    $message = $query->select('messages', '*', 'id = ?', [$message_id], 'i');
+    $current_user_id = $_SESSION['user_id'];
+    $message = $query->select('messages', '*', 'id = ? AND (sender_id = ? OR receiver_id = ?)', [$message_id, $current_user_id, $current_user_id], 'iii');
 
     if (!empty($message)) {
         $sender_id = $_SESSION['user_id'];
-        $message_id = $_POST['message_id'];
 
         $delete_result =  $query->delete(
             'messages',

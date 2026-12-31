@@ -33,6 +33,9 @@ $sender_id = $_SESSION['user_id'];
 
 $result = $query->select('users', '*', 'id = ?', [$sender_id], 'i');
 $user = $result[0] ?? null;
+if ($user) {
+    unset($user['password']);
+}
 
 if ($user) {
     $response = [
@@ -44,8 +47,13 @@ if ($user) {
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST' && $user) {
 
-    $full_name = trim($_POST['full_name']);
-    $password = $_POST['password'];
+    $full_name = trim($_POST['full_name'] ?? '');
+    $password = $_POST['password'] ?? '';
+    if ($full_name === '') {
+        $response = ['status' => 'error', 'message' => 'Full name is required.', 'data' => []];
+        echo json_encode($response);
+        exit;
+    }
     $profile_picture = $user['profile_picture'];
 
     if (isset($_FILES['profile_picture']) && $_FILES['profile_picture']['error'] === UPLOAD_ERR_OK) {
@@ -54,7 +62,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && $user) {
         $fileExtension = strtolower(pathinfo($fileName, PATHINFO_EXTENSION));
 
         $allowedExtensions = ['jpg', 'jpeg', 'png', 'gif'];
-        if (!in_array($fileExtension, $allowedExtensions)) {
+        if (!in_array($fileExtension, $allowedExtensions) || @getimagesize($fileTmpPath) === false) {
             $response['message'] = 'Invalid file type. Only JPG, JPEG, PNG, GIF files are allowed.';
             echo json_encode($response);
             exit;
@@ -95,7 +103,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && $user) {
         $response = [
             'status' => 'success',
             'message' => 'Profile updated successfully',
-            'data' => $updateData
+            'data' => ['full_name' => $full_name, 'profile_picture' => $profile_picture]
         ];
     } else {
         $response['message'] = 'Failed to update profile. Please try again.';

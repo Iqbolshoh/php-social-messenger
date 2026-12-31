@@ -24,7 +24,11 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         if (!empty($result)) {
             $user = $result[0];
 
-            if ($user['password'] == $query->hashPassword($password)) {
+            if ($query->verifyPassword($password, $user['password'])) {
+                if ($query->needsRehash($user['password'])) {
+                    $query->update('users', ['password' => $query->hashPassword($password)], 'id = ?', [$user['id']], 'i');
+                }
+                session_regenerate_id(true);
                 $_SESSION['loggedin'] = true;
                 $_SESSION['user_id'] = $user['id'];
                 $_SESSION['full_name'] = $user['full_name'];

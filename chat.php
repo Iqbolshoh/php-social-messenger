@@ -36,10 +36,11 @@ $receiver_blocked = $query->select('block_users', '*', 'blocked_by = ? AND block
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Social-Messenger | <?= $receiver_user['full_name'] ?></title>
+    <title>Social-Messenger | <?= htmlspecialchars($receiver_user['full_name'], ENT_QUOTES) ?></title>
     <link href="//maxcdn.bootstrapcdn.com/bootstrap/4.1.1/css/bootstrap.min.css" rel="stylesheet" id="bootstrap-css">
     <link rel="stylesheet" href="https://use.fontawesome.com/releases/v5.5.0/css/all.css" integrity="sha384-B4dIYHKNBt8Bc12p+WXckhzcICo0wtJAoU8YZTY5qE0Id1GSseTk6S+L3BlXeVIU" crossorigin="anonymous">
     <link rel="stylesheet" href="./src/css/style.css">
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.0.9/dist/umd/popper.min.js"></script>
     <script src="https://maxcdn.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
 </head>
@@ -54,11 +55,11 @@ $receiver_blocked = $query->select('block_users', '*', 'blocked_by = ? AND block
                     <div class="card-header msg_head">
                         <div class="d-flex bd-highlight">
                             <div class="img_cont">
-                                <img src="./src/images/profile-picture/<?= $receiver_user['profile_picture'] ?>"
+                                <img src="./src/images/profile-picture/<?= htmlspecialchars($receiver_user['profile_picture'], ENT_QUOTES) ?>"
                                     class="rounded-circle user_img">
                             </div>
                             <div class="user_info">
-                                <span><?= $receiver_user['full_name'] ?></span>
+                                <span><?= htmlspecialchars($receiver_user['full_name'], ENT_QUOTES) ?></span>
                                 <p><b style="font-weight:normal"></b> Messages</p>
                             </div>
                         </div>
@@ -72,17 +73,17 @@ $receiver_blocked = $query->select('block_users', '*', 'blocked_by = ? AND block
                         <div class="modal-dialog" role="document" style="display:flex; justify-content:center;">
                             <div class="modal-content" style="background: #7F7FD5; background: -webkit-linear-gradient(to right, #91EAE4, #86A8E7, #7F7FD5); background: linear-gradient(to right, #91EAE4, #86A8E7, #7F7FD5); border: none; border-radius: 11px; max-width:calc(100% - 20px); top: 15px">
                                 <div class="modal-header">
-                                    <h5 class="modal-title" id="profileModalLabel"><?= $receiver_user['full_name'] ?>'s Profile</h5>
+                                    <h5 class="modal-title" id="profileModalLabel"><?= htmlspecialchars($receiver_user['full_name'], ENT_QUOTES) ?>'s Profile</h5>
                                     <button type="button" class="close" id="closeModalBtn" aria-label="Close">
                                         <span aria-hidden="true">&times;</span>
                                     </button>
                                 </div>
                                 <div class="modal-body">
                                     <div class="text-center">
-                                        <img src="./src/images/profile-picture/<?= $receiver_user['profile_picture'] ?>" class="rounded-circle mb-4" width="100" height="100">
-                                        <h5><?= $receiver_user['full_name'] ?></h5>
-                                        <p><?= $receiver_user['email'] ?></p>
-                                        <p>@<?= $receiver_user['username'] ?></p>
+                                        <img src="./src/images/profile-picture/<?= htmlspecialchars($receiver_user['profile_picture'], ENT_QUOTES) ?>" class="rounded-circle mb-4" width="100" height="100">
+                                        <h5><?= htmlspecialchars($receiver_user['full_name'], ENT_QUOTES) ?></h5>
+                                        <p><?= htmlspecialchars($receiver_user['email'], ENT_QUOTES) ?></p>
+                                        <p>@<?= htmlspecialchars($receiver_user['username'], ENT_QUOTES) ?></p>
                                         <p>Joined on: <?= date("F j, Y", strtotime($receiver_user['created_at'])) ?></p>
                                     </div>
                                 </div>
@@ -137,15 +138,20 @@ $receiver_blocked = $query->select('block_users', '*', 'blocked_by = ? AND block
             </div>
         </div>
     </div>
-    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11.7.0/dist/sweetalert2.all.min.js"></script>
     <script>
+        function escapeHtml(value) {
+            return String(value ?? '').replace(/[&<>"']/g, ch => ({
+                '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+            }[ch]));
+        }
+
         // Fetch Message
         document.addEventListener("DOMContentLoaded", function() {
             const receiverId = <?= $receiver_id ?>;
             const senderId = <?= $sender_id ?>;
-            const senderProfilePicture = "<?= $sender_user['profile_picture'] ?>";
-            const receiverProfilePicture = "<?= $receiver_user['profile_picture'] ?>";
+            const senderProfilePicture = "<?= htmlspecialchars($sender_user['profile_picture'], ENT_QUOTES) ?>";
+            const receiverProfilePicture = "<?= htmlspecialchars($receiver_user['profile_picture'], ENT_QUOTES) ?>";
             let countScrollHeight = 0;
 
             const messagesContainer = document.getElementById('messages-container');
@@ -176,7 +182,7 @@ $receiver_blocked = $query->select('block_users', '*', 'blocked_by = ? AND block
                                         <span class="action_menu_btn" style="cursor: pointer; padding: 5px"><i class="fas fa-ellipsis-v" style="color: #78e08f;"></i></span>
                                     </div>
                                     <div class="msg_cotainer_send">
-                                        <div style="white-space: pre-wrap; min-width: 80px; display: flex; justify-content: start">${Message.content}</div>
+                                        <div style="white-space: pre-wrap; min-width: 80px; display: flex; justify-content: start">${escapeHtml(Message.content)}</div>
                                         <span class="msg_time_send">${Message.created_at}</span>
                                     </div>
                                 </div>
@@ -194,7 +200,7 @@ $receiver_blocked = $query->select('block_users', '*', 'blocked_by = ? AND block
                                 </div>
                                 <div style="display: flex; justify-content: center; align-items:center">
                                     <div class="msg_cotainer">
-                                        <div style="white-space: pre-wrap; min-width: 80px; display: flex; justify-content: start">${Message.content}</div>
+                                        <div style="white-space: pre-wrap; min-width: 80px; display: flex; justify-content: start">${escapeHtml(Message.content)}</div>
                                         <span class="msg_time">${Message.created_at}</span>
                                     </div>
                                     <div class="relative-container" id="receiver">
@@ -394,6 +400,8 @@ $receiver_blocked = $query->select('block_users', '*', 'blocked_by = ? AND block
             const clickedItem = event.target.closest('li');
 
             if (clickedItem && clickedItem.textContent.trim() === 'View profile') {
+                this.style.display = 'none';
+                isOpen = null;
                 const modal = document.getElementById('profileModal');
                 modal.classList.add('show');
                 modal.style.display = 'block';
@@ -431,7 +439,7 @@ $receiver_blocked = $query->select('block_users', '*', 'blocked_by = ? AND block
             event.preventDefault();
 
             const receiverId = <?= $receiver_id ?>;
-            const block_by = "<?= $receiver_user['full_name'] ?>";
+            const block_by = "<?= htmlspecialchars($receiver_user['full_name'], ENT_QUOTES) ?>";
 
             async function userBlocked() {
                 const response = await fetch('./api/check_user_status.php?receiver_id=' + receiverId);
@@ -480,12 +488,12 @@ $receiver_blocked = $query->select('block_users', '*', 'blocked_by = ? AND block
                                     </span>
                                 </div>
                                 <div class="msg_cotainer_send">
-                                    <div style="white-space: pre-wrap; min-width: 80px; display: flex; justify-content: start">${response.data.content}</div>
+                                    <div style="white-space: pre-wrap; min-width: 80px; display: flex; justify-content: start">${escapeHtml(response.data.content)}</div>
                                     <span class="msg_time_send">${response.data.created_at}</span>
                                 </div>
                             </div>
                             <div class="img_cont_msg">
-                                <img src="./src/images/profile-picture/<?= $sender_user['profile_picture'] ?>" class="rounded-circle user_img_msg">
+                                <img src="./src/images/profile-picture/<?= htmlspecialchars($sender_user['profile_picture'], ENT_QUOTES) ?>" class="rounded-circle user_img_msg">
                             </div>
                         </div>
                     `;

@@ -244,13 +244,13 @@ if (!isset($_SESSION['loggedin']) || $_SESSION['loggedin'] !== true) {
                             const highlightedUsername = highlightSearchTerm(user.username, searchTerm);
                             const unreadMessages = user.unread_messages;
                             const listItem = document.createElement('li');
-                            listItem.setAttribute('onclick', `window.location.href='chat.php?id=${user.user_id}'`);
+                            listItem.setAttribute('onclick', `window.location.href='chat.php?id=${parseInt(user.user_id, 10)}'`);
                             listItem.innerHTML = `
                                 <div class="d-flex bd-highlight">
                                     <div class="img_cont">
-                                        <img src="./src/images/profile-picture/${user.profile_picture}" 
+                                        <img src="./src/images/profile-picture/${escapeHtml(user.profile_picture)}" 
                                             class="rounded-circle user_img" 
-                                            alt="${user.full_name}">
+                                            alt="${escapeHtml(user.full_name)}">
                                     </div>
                                     <div class="user_info">
                                         <span>${highlightedFullName}</span>
@@ -269,7 +269,15 @@ if (!isset($_SESSION['loggedin']) || $_SESSION['loggedin'] !== true) {
                 });
         }
 
+        function escapeHtml(value) {
+            return String(value ?? '').replace(/[&<>"']/g, ch => ({
+                '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+            }[ch]));
+        }
+
         function highlightSearchTerm(text, searchTerm) {
+            text = escapeHtml(text);
+            searchTerm = escapeHtml(searchTerm);
             if (!searchTerm) return text;
             const regex = new RegExp(`(${searchTerm.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')})`, 'gi');
             return text.replace(regex, '<span style="color: #e43c5a;">$1</span>');

@@ -32,7 +32,7 @@ $query = new Database();
 if (isset($_POST['id'])) {
 
     $sender_id = $_SESSION['user_id'];
-    $receiver_id = $_POST['id'];
+    $receiver_id = (int) $_POST['id'];
 
     $data = ['status' => 'read'];
     $update_result = $query->update(
@@ -49,7 +49,7 @@ if (isset($_POST['id'])) {
         'messages',
         '*',
         "((sender_id = ? AND receiver_id = ?) OR (sender_id = ? AND receiver_id = ?)) 
-         ORDER BY created_at",
+         ORDER BY created_at, id",
         [$sender_id, $receiver_id, $receiver_id, $sender_id],
         "iiii"
     );
